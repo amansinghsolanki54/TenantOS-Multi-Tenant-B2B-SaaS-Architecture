@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TenantOS — Multi-Tenant B2B SaaS Platform</title>
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div id="app-boot-loader" style="min-height: 100vh; display: grid; place-items: center;">
+    <div style="text-align: center;">
+      <div class="brand-mark" style="margin: 0 auto 0.875rem; width: 44px; height: 44px;">T</div>
+      <p class="text-muted" style="font-size: 0.875rem;">Loading TenantOS workspace...</p>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell" hidden>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-lockup">
+          <div class="brand-mark">T</div>
+          <div class="brand-text">
+            <span class="brand-name">TenantOS</span>
+            <span class="brand-sub" id="sidebar-scope-label">SaaS Platform</span>
+          </div>
+        </div>
+        <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close navigation menu">
+          &times;
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav" aria-label="Primary"></nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-tenant-pill">
+          <strong id="sidebar-tenant-name">Platform Scope</strong>
+          <span id="sidebar-tenant-meta">Global governance</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            id="menu-toggle"
+            class="menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="sidebar"
+          >
+            &#9776;
+          </button>
+          <div class="topbar-title-group">
+            <h1 id="topbar-title" class="topbar-title">Dashboard</h1>
+            <span id="topbar-subtitle" class="topbar-subtitle">Overview</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span id="topbar-plan-badge" class="badge badge-brand" hidden></span>
+          <div class="user-chip">
+            <div id="user-avatar" class="user-avatar">U</div>
+            <div class="user-meta">
+              <span id="user-name" class="user-meta-name">User</span>
+              <span id="user-role" class="user-meta-role">Role</span>
+            </div>
+          </div>
+          <button id="logout-btn" class="btn btn-secondary btn-sm" type="button">
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="content-area" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Accessible Modal Root -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Modal</h2>
+        <button id="modal-close-btn" type="button" class="btn btn-ghost btn-icon" aria-label="Close dialog">
+          &times;
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Live Toast Notification Region -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
